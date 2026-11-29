@@ -21,6 +21,7 @@ body{font-family:'Google Sans','Product Sans','Roboto',Arial,sans-serif;color:#f
 .to-line span{width:95px;height:2px;background:linear-gradient(90deg,transparent,#f7bd59)}
 .to-line span:last-child{transform:scaleX(-1)}
 .to-line em{font:italic 600 30px Georgia,serif}
+.card-brand-logo{position:relative;z-index:1;display:block;width:min(340px,76%);height:142px;object-fit:contain;margin:8px auto 12px;filter:drop-shadow(0 5px 12px rgba(0,0,0,.28))}
 .card-inner h1{position:relative;z-index:1;margin:3px 0 14px;color:#ffda8a;font:700 clamp(27px,5vw,48px)/1.1 Georgia,serif;letter-spacing:2px;text-shadow:0 3px 3px #2b0807}
 .menu-ribbon{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 10px;max-width:440px}
 .menu-ribbon i{height:2px;flex:1;background:linear-gradient(90deg,transparent,#d99a43)}
@@ -41,7 +42,7 @@ body{font-family:'Google Sans','Product Sans','Roboto',Arial,sans-serif;color:#f
 @keyframes robot-pop{from{opacity:0;transform:translateY(34px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes speech-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .brand-footer{margin-top:18px;color:#f2c36e;font-size:10px;letter-spacing:4px;text-shadow:0 2px 8px #000}
-@media(max-width:650px){.welcome{padding:20px 13px 18px;align-items:center}.gold-arch{inset:-5% -30% 15%}.brand-header{height:112px}.brandmark{width:min(190px,54vw);height:105px}.welcome-stage{padding-top:86px}.welcome-card{min-height:0;padding:7px;border-radius:30px 30px 26px 26px}.welcome-card:before{inset:6px;border-radius:25px 25px 21px 21px}.card-inner{min-height:0;padding:27px 15px 20px;border-radius:23px 23px 19px 19px}.script-title{font-size:clamp(48px,14vw,68px)}.to-line span{width:52px}.to-line em{font-size:24px}.card-inner h1{font-size:clamp(24px,7vw,34px);letter-spacing:1px;margin-bottom:12px}.menu-ribbon b{font-size:20px;padding:6px 22px}.tagline{font-size:16px;line-height:1.35}.hello{font-size:13px}.wquote{font-size:12px;min-height:30px;margin-bottom:13px}.wbtn{min-width:220px;padding:11px 20px;font-size:19px}.bottom-ornament{margin-top:12px}.chefbot-wrap{top:-76px;width:min(265px,70vw);height:165px}.bot-speech{right:-34px;top:8px;font-size:10px;padding:6px 9px}.brand-footer{font-size:9px;letter-spacing:3px;margin-top:14px}}
+@media(max-width:650px){.welcome{padding:20px 13px 18px;align-items:center}.gold-arch{inset:-5% -30% 15%}.brand-header{height:112px}.brandmark{width:min(190px,54vw);height:105px}.welcome-stage{padding-top:86px}.welcome-card{min-height:0;padding:7px;border-radius:30px 30px 26px 26px}.welcome-card:before{inset:6px;border-radius:25px 25px 21px 21px}.card-inner{min-height:0;padding:27px 15px 20px;border-radius:23px 23px 19px 19px}.script-title{font-size:clamp(48px,14vw,68px)}.to-line span{width:52px}.to-line em{font-size:24px}.card-brand-logo{width:min(270px,78%);height:112px;margin:2px auto 10px}.menu-ribbon b{font-size:20px;padding:6px 22px}.tagline{font-size:16px;line-height:1.35}.hello{font-size:13px}.wquote{font-size:12px;min-height:30px;margin-bottom:13px}.wbtn{min-width:220px;padding:11px 20px;font-size:19px}.bottom-ornament{margin-top:12px}.chefbot-wrap{top:-76px;width:min(265px,70vw);height:165px}.bot-speech{right:-34px;top:8px;font-size:10px;padding:6px 9px}.brand-footer{font-size:9px;letter-spacing:3px;margin-top:14px}}
 @media(prefers-reduced-motion:reduce){.chefbot-video,.bot-speech{animation:none}.wbtn{transition:none}}
 </style></head><body>
 <section class="welcome" id="welcome">
@@ -56,19 +57,14 @@ body{font-family:'Google Sans','Product Sans','Roboto',Arial,sans-serif;color:#f
         <div class="card-inner">
           <div class="script-title">Welcome</div>
           <div class="to-line"><span></span><em>to</em><span></span></div>
-          <h1>THAAL KITCHEN</h1>
-          <div class="menu-ribbon"><i></i><b>AC MENU</b><i></i></div>
-          <p class="tagline">Discover Our Premium Dining Selection</p>
-          <p class="hello" id="greeting">Welcome to Thaal Kitchen</p>
+          <img class="card-brand-logo" src="../assets/Thaal_Kitchen_Logo_Transparent.png" alt="Thaal Kitchen">
           <p class="wquote" id="quote"></p>
           <button class="wbtn" id="enterMenu"><span class="cloche" aria-hidden="true">♧</span> View Menu <span class="arrow" aria-hidden="true">›</span></button>
           <div class="bottom-ornament"><span></span><b>❧</b><span></span></div>
         </div>
       </div>
       <div class="chefbot-wrap" aria-label="Thaal Kitchen chef robot waving">
-        <video class="chefbot-video" autoplay muted loop playsinline preload="auto" aria-label="Thaal Kitchen chef robot waving">
-          <source src="../assets/thaal-kitchen-chef-green-screen-removed.webm" type="video/webm">
-        </video>
+        <img class="chefbot-video" src="../assets/output-onlinegiftools%20(2).gif" alt="Thaal Kitchen chef robot waving">
         <span class="bot-speech" id="botSpeech">Welcome!</span>
       </div>
     </main>
@@ -76,5 +72,5 @@ body{font-family:'Google Sans','Product Sans','Roboto',Arial,sans-serif;color:#f
   </div>
 </section>
 <script>
-(()=>{const h=new Date().getHours();const greet=h>=5&&h<12?"Good Morning":h>=12&&h<16?"Good Afternoon":h>=16&&h<20?"Good Evening":"Good Night";document.getElementById("greeting").textContent=greet+"! Welcome to Thaal Kitchen";document.getElementById("botSpeech").textContent=greet+"!";const quotes=["നല്ല ഭക്ഷണം, നല്ല മൂഡ്… ബാക്കി എല്ലാം പിന്നെ!","Good food, great mood — calories can wait.","വിശപ്പിന് മുന്നിൽ ഡയറ്റും തോൽക്കും!","We cook, you smile. That is the deal.","കഴിക്കാനല്ലേ വന്നത്… പിന്നെന്തിനാ ആലോചന?","Life is short. Order the extra porotta.","ഒരു പൊറോട്ട കൂടി ആയാലും സന്തോഷം കുറയില്ല!","Stressed? Eat first, think later.","വയറു നിറഞ്ഞാൽ ലോകവും മനോഹരം!","Our food is hot. Your jokes can be hotter."];let qi=Math.floor(Math.random()*quotes.length);const showQuote=()=>{document.getElementById("quote").textContent="“"+quotes[qi]+"”";qi=(qi+1)%quotes.length;};showQuote();setInterval(showQuote,5000);document.getElementById("enterMenu").addEventListener("click",()=>{window.location.href="menu.html";});const video=document.querySelector(".chefbot-video");video.play().catch(()=>{});})();
+(()=>{const h=new Date().getHours();const greet=h>=5&&h<12?"Good Morning":h>=12&&h<16?"Good Afternoon":h>=16&&h<20?"Good Evening":"Good Night";document.getElementById("botSpeech").textContent=greet+"!";const quotes=["നല്ല ഭക്ഷണം, നല്ല മൂഡ്… ബാക്കി എല്ലാം പിന്നെ!","Good food, great mood — calories can wait.","വിശപ്പിന് മുന്നിൽ ഡയറ്റും തോൽക്കും!","We cook, you smile. That is the deal.","കഴിക്കാനല്ലേ വന്നത്… പിന്നെന്തിനാ ആലോചന?","Life is short. Order the extra porotta.","ഒരു പൊറോട്ട കൂടി ആയാലും സന്തോഷം കുറയില്ല!","Stressed? Eat first, think later.","വയറു നിറഞ്ഞാൽ ലോകവും മനോഹരം!","Our food is hot. Your jokes can be hotter."];let qi=Math.floor(Math.random()*quotes.length);const showQuote=()=>{document.getElementById("quote").textContent="“"+quotes[qi]+"”";qi=(qi+1)%quotes.length;};showQuote();setInterval(showQuote,5000);document.getElementById("enterMenu").addEventListener("click",()=>{window.location.href="menu.html";});/* Robot greeting is shown only in its speech bubble. */})();
 </script></body></html>

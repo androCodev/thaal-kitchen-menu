@@ -39,15 +39,16 @@ input::placeholder{color:#a7a397}
 
 
 
-/* Liquid-glass menu rows */
-.card{background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(220,205,170,.22);box-shadow:0 12px 32px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.08)}
+/* Lightweight glass-inspired menu styling for smooth mobile scrolling */
+html{scroll-behavior:auto}
+.cats{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.card{background:linear-gradient(145deg,#202b27,#17221f);backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid rgba(220,205,170,.20);box-shadow:0 5px 14px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.06);content-visibility:auto;contain-intrinsic-size:auto 260px}
 .card h2{border-bottom:1px solid rgba(201,173,114,.35)}
-.item{display:flex;align-items:center;min-height:44px;margin:7px 0;padding:10px 12px;border:1px solid rgba(255,255,255,.09);border-radius:8px;background:linear-gradient(120deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.045);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .2s,border-color .2s}
-.item:last-child{border-bottom:1px solid rgba(255,255,255,.09)}
+.item{display:flex;align-items:center;min-height:44px;margin:7px 0;padding:10px 12px;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:linear-gradient(120deg,#26312d,#202a26);box-shadow:inset 0 1px 0 rgba(255,255,255,.035);backdrop-filter:none;-webkit-backdrop-filter:none;transition:none}
+.item:last-child{border-bottom:1px solid rgba(255,255,255,.08)}
 .item span{flex:1;min-width:0}
 .price{padding-left:8px;color:#e0c894;font-weight:700}
-@media(max-width:600px){.item{min-height:46px;padding:11px 12px;margin:8px 0;border-radius:9px;font-size:14px}.card{border-radius:9px}}
-@supports not ((backdrop-filter:blur(1px))){.item,.card{background:#202b27}}
+@media(max-width:600px){.item{min-height:46px;padding:11px 12px;margin:8px 0;border-radius:9px;font-size:14px}.card{border-radius:9px;content-visibility:visible}}
 
 </style></head><body><main class="wrap"><header class="hero"><h1>MENU</h1><p>NON-AC MENU</p></header><div class="bar"><input id="search" placeholder="Search menu items..." aria-label="Search menu items"></div><nav class="cats" id="cats"></nav><section class="grid" id="menu"></section><p class="foot">*Govt taxes extra as applicable. Please inform our associates if you are allergic to any food ingredients.</p></main>
 <script>

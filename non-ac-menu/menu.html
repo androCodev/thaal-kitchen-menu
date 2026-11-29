@@ -14,6 +14,29 @@
 .wquote{font:italic 16px/1.7 Georgia,serif;color:#d1d8d3;min-height:54px;margin:0 auto 28px;max-width:420px}
 .wbtn{border:0;border-radius:999px;padding:15px 28px;background:#ffe000;color:#101414;font-size:16px;font-weight:800;letter-spacing:.3px;box-shadow:0 8px 25px #ffe00030;cursor:pointer}
 .wbtn:active{transform:scale(.98)}.wsmall{margin-top:22px;color:#8d9b97;font-size:11px;letter-spacing:2px}
+
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--bg:#101615;--panel:#18211f;--gold:#c9ad72;--gold-soft:#9d875c;--ivory:#f2eee5;--muted:#b8b5aa}
+body{background:radial-gradient(ellipse at top,#202a26 0%,#101615 58%);color:var(--ivory);font-family:'DM Sans',Arial,sans-serif;font-size:15px;letter-spacing:.08px}
+.wrap{max-width:1120px;padding:24px 20px 56px}
+.hero{padding:2px 0 16px}
+.hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:38px;font-weight:600;letter-spacing:5px;color:var(--gold);text-transform:uppercase}
+.bar{background:#101615f2;padding:12px 0 10px}
+input{background:#18211f;border:1px solid #756747;border-radius:5px;color:var(--ivory);font-family:'DM Sans',sans-serif;padding:14px 16px}
+input::placeholder{color:#a7a397}
+.cats{gap:9px;padding:14px 0 22px;scrollbar-width:thin}
+.cats button{border:1px solid #746747;background:transparent;color:#e9e3d7;border-radius:4px;padding:9px 15px;font:500 13px 'DM Sans',sans-serif;transition:all .2s}
+.cats button.active{background:var(--gold);border-color:var(--gold);color:#171914;font-weight:700}
+.grid{grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:18px}
+.card{background:linear-gradient(155deg,#1b2623,#151e1c);padding:20px 20px 18px;border-radius:5px;border:1px solid #39443c;box-shadow:0 8px 24px #0002}
+.card h2{font-family:'Cormorant Garamond',Georgia,serif;color:var(--gold);border-bottom:1px solid #806e4d;margin:0 0 13px;padding-bottom:8px;font-size:25px;font-weight:700;letter-spacing:.3px}
+.item{align-items:baseline;gap:14px;padding:7px 0;border-bottom:1px solid #ffffff12;font-size:14px;line-height:1.45;color:#e8e4db}
+.item:last-child{border-bottom:0}
+.price{color:#d6bd88;font-weight:600;font-size:14px}
+.foot{color:#aaa69a;font-size:12px;letter-spacing:.2px}
+@media(max-width:600px){.wrap{padding:18px 14px 40px}.hero h1{font-size:33px;letter-spacing:4px}.grid{grid-template-columns:1fr;gap:13px}.card{padding:17px 16px}.card h2{font-size:24px}.item{font-size:14px;padding:8px 0}.cats{padding-bottom:16px}}
+
 </style></head><body><main class="wrap"><header class="hero"><h1>MENU</h1><p>NON-AC MENU</p></header><div class="bar"><input id="search" placeholder="Search menu items..." aria-label="Search menu items"></div><nav class="cats" id="cats"></nav><section class="grid" id="menu"></section><p class="foot">*Govt taxes extra as applicable. Please inform our associates if you are allergic to any food ingredients.</p></main>
 <script>
 const groups=[

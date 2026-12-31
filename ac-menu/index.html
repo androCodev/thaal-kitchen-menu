@@ -3,6 +3,115 @@
 </style></head>
 <body><section class="welcome"><div class="scene">
 <header class="brand-header"><img class="brandmark" src="../assets/Thaal_Kitchen_Logo_Transparent.png" alt="Thaal Kitchen Restaurant"></header>
+
+<!-- Thaal Kitchen New Year 2027 celebration -->
+<style>
+#tk-newyear{--ny-blue:#4285F4;--ny-red:#EA4335;--ny-yellow:#FBBC05;--ny-green:#34A853;position:relative;isolation:isolate;overflow:hidden;width:min(100%,970px);margin:0 auto 20px;padding:22px 14px;border:1px solid #e5b85a;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#754016 0%,transparent 70%),linear-gradient(135deg,#321507,#1b0b05 65%,#45200c);box-shadow:0 8px 25px #0005,inset 0 1px 0 #ffffff20;color:#fff0d8;text-align:center}
+#tk-newyear *{box-sizing:border-box}
+#tk-newyear .ny-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#tk-newyear .ny-content{position:relative;z-index:1;pointer-events:none}
+#tk-newyear .ny-eyebrow{margin:0 0 5px;color:#f4d59c;font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase}
+#tk-newyear .ny-year{display:flex;justify-content:center;align-items:center;gap:clamp(3px,2vw,13px);margin:0;font-family:'Google Sans','Roboto',Arial,sans-serif;font-size:clamp(65px,13vw,112px);font-weight:900;line-height:1.1;letter-spacing:-5px;text-shadow:0 5px 20px #0006}
+#tk-newyear .ny-digit{display:inline-block;animation:tkYearFloat 2.4s ease-in-out infinite}
+#tk-newyear .ny-digit:nth-child(1){color:var(--ny-blue)}
+#tk-newyear .ny-digit:nth-child(2){color:var(--ny-red);animation-delay:.18s}
+#tk-newyear .ny-digit:nth-child(3){color:var(--ny-yellow);animation-delay:.36s}
+#tk-newyear .ny-digit:nth-child(4){color:var(--ny-green);animation-delay:.54s}
+@keyframes tkYearFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+#tk-newyear .ny-subtitle{margin:5px 0 17px;color:#ffe6bd;font-family:Georgia,serif;font-size:clamp(17px,3vw,23px);font-weight:700}
+#tk-newyear .ny-countdown{display:inline-flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px;padding:12px 15px;border:1px solid #ffffff35;border-radius:16px;background:#ffffff12;box-shadow:0 8px 25px #0003;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#tk-newyear .ny-unit{min-width:55px;padding:5px 8px;border-radius:9px;background:#ffffff12}
+#tk-newyear .ny-number{display:block;color:#fff;font-family:'Google Sans',Arial,sans-serif;font-size:clamp(22px,4vw,32px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+#tk-newyear .ny-label{display:block;margin-top:3px;color:#f4d59c;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+#tk-newyear .ny-separator{color:#f2bd4b;font-size:23px;font-weight:700}
+#tk-newyear .ny-note{margin:13px 0 0;color:#e8c99b;font-size:11px;letter-spacing:1px}
+#tk-newyear .ny-countdown[hidden]{display:none}
+@media(max-width:480px){#tk-newyear{padding:20px 8px;margin-bottom:15px;border-radius:16px}#tk-newyear .ny-year{letter-spacing:-3px}#tk-newyear .ny-countdown{gap:5px;padding:9px 7px}#tk-newyear .ny-unit{min-width:47px;padding:5px 4px}#tk-newyear .ny-separator{font-size:17px}#tk-newyear .ny-eyebrow{font-size:9px;letter-spacing:3px}}
+@media(prefers-reduced-motion:reduce){#tk-newyear .ny-digit{animation:none}}
+</style>
+<section id="tk-newyear" aria-label="New Year 2027 celebration">
+<canvas class="ny-canvas" aria-hidden="true"></canvas>
+<div class="ny-content">
+<p class="ny-eyebrow">✦ A NEW CHAPTER BEGINS ✦</p>
+<h2 class="ny-year" aria-label="2026"><span class="ny-digit">2</span><span class="ny-digit">0</span><span class="ny-digit">2</span><span class="ny-digit">6</span></h2>
+<p class="ny-subtitle" id="tk-ny-subtitle">Counting down to a fresh beginning!</p>
+<div class="ny-countdown" id="tk-ny-countdown" role="timer" aria-label="Countdown to New Year">
+<div class="ny-unit"><span class="ny-number" id="tk-ny-days">00</span><span class="ny-label">Days</span></div><span class="ny-separator">:</span>
+<div class="ny-unit"><span class="ny-number" id="tk-ny-hours">00</span><span class="ny-label">Hours</span></div><span class="ny-separator">:</span>
+<div class="ny-unit"><span class="ny-number" id="tk-ny-minutes">00</span><span class="ny-label">Minutes</span></div><span class="ny-separator">:</span>
+<div class="ny-unit"><span class="ny-number" id="tk-ny-seconds">00</span><span class="ny-label">Seconds</span></div>
+</div>
+<p class="ny-note" id="tk-ny-note">✨ Here's to delicious moments and a wonderful 2027! ✨</p>
+</div>
+</section>
+<script>
+(function(){
+'use strict';
+const root=document.getElementById('tk-newyear');
+if(!root||root.dataset.initialized)return;
+root.dataset.initialized='true';
+const year=root.querySelector('.ny-year');
+const subtitle=document.getElementById('tk-ny-subtitle');
+const countdown=document.getElementById('tk-ny-countdown');
+const fields=['days','hours','minutes','seconds'].map(id=>document.getElementById('tk-ny-'+id));
+const target=new Date(2027,0,1,0,0,0,0).getTime();
+function celebrate(){
+year.innerHTML='<span class="ny-digit">2</span><span class="ny-digit">0</span><span class="ny-digit">2</span><span class="ny-digit">7</span>';
+year.setAttribute('aria-label','2027');
+subtitle.textContent='Happy New Year 2027!';
+countdown.hidden=true;
+}
+function update(){
+const remaining=target-Date.now();
+if(remaining<=0){celebrate();return}
+const values=[Math.floor(remaining/86400000),Math.floor(remaining%86400000/3600000),Math.floor(remaining%3600000/60000),Math.floor(remaining%60000/1000)];
+fields.forEach((field,i)=>field.textContent=String(values[i]).padStart(2,'0'));
+}
+update();
+setInterval(update,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
+const canvas=root.querySelector('.ny-canvas');
+const ctx=canvas.getContext('2d');
+if(!ctx)return;
+const palette=['#4285F4','#EA4335','#FBBC05','#34A853','#FFD166','#FFFFFF'];
+let width=0,height=0,particles=[],lastBurst=0,frame=null;
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function resize(){
+const rect=root.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+width=rect.width;height=rect.height;
+canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function burst(){
+if(particles.length>220)return;
+const x=width*(.12+Math.random()*.76),y=height*(.12+Math.random()*.55);
+const color=palette[Math.floor(Math.random()*palette.length)];
+for(let i=0;i<32;i++){
+const angle=Math.PI*2*i/32,speed=.7+Math.random()*2.4;
+particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:45+Math.random()*25,size:1+Math.random()*2,color});
+}
+}
+function draw(now){
+ctx.clearRect(0,0,width,height);
+if(now-lastBurst>1350){burst();lastBurst=now}
+for(let i=particles.length-1;i>=0;i--){
+const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.99;p.life--;
+if(p.life<=0){particles.splice(i,1);continue}
+ctx.globalAlpha=Math.min(1,p.life/22);ctx.fillStyle=p.color;ctx.shadowBlur=7;ctx.shadowColor=p.color;
+ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+}
+ctx.globalAlpha=1;ctx.shadowBlur=0;frame=requestAnimationFrame(draw);
+}
+resize();
+if(!reduced)frame=requestAnimationFrame(draw);
+if('ResizeObserver'in window){new ResizeObserver(resize).observe(root)}else{window.addEventListener('resize',resize)}
+document.addEventListener('visibilitychange',()=>{
+if(document.hidden&&frame!==null){cancelAnimationFrame(frame);frame=null}
+else if(!document.hidden&&!reduced&&frame===null){frame=requestAnimationFrame(draw)}
+});
+})();
+</script>
+<!-- End Thaal Kitchen New Year celebration -->
 <main class="hero"><div class="hero-inner">
 <img class="love-art" src="../assets/home%20page%20asset.png" alt="Thaal Kitchen home page artwork">
 <div class="love-copy"><strong>THE LEGEND HAS ARRIVED.</strong><p>ONE BITE. ONE CRAVING. ZERO COMPROMISES.</p><em>READY FOR THE FEAST?</em><small>THAAL KITCHEN — WHERE FLAVOUR RULES.</small></div>
